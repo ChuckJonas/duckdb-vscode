@@ -133,6 +133,13 @@ export async function getTables(
     ORDER BY table_type, table_name
   `);
 
+  // Counting a view runs its full query, which can be slow for views over
+  // remote data (e.g. delta_scan or read_parquet on cloud storage)
+  const countViewRows = getWorkspaceConfig().get<boolean>(
+    "explorer.countViewRows",
+    true
+  );
+
   // Get row counts for each table (can't do correlated subquery in the above)
   const tables: TableInfo[] = [];
   for (const row of result.rows) {
@@ -140,13 +147,15 @@ export async function getTables(
     const tableType = row.table_type as string;
 
     let rowCount: number | undefined;
-    try {
-      const countResult = await queryFn(
-        `SELECT COUNT(*) as cnt FROM "${database}"."${schema}"."${tableName}"`
-      );
-      rowCount = countResult.rows[0]?.cnt as number;
-    } catch {
-      // Ignore count errors (e.g., for views that might fail)
+    if (tableType !== "VIEW" || countViewRows) {
+      try {
+        const countResult = await queryFn(
+          `SELECT COUNT(*) as cnt FROM "${database}"."${schema}"."${tableName}"`
+        );
+        rowCount = countResult.rows[0]?.cnt as number;
+      } catch {
+        // Ignore count errors (e.g., for views that might fail)
+      }
     }
 
     tables.push({

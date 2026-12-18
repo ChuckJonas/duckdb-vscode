@@ -776,6 +776,11 @@
             "type": "string"
           }
         },
+        "duckdb.explorer.countViewRows": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show row counts for views in the database explorer. Counting a view runs its full query, so turn this off when views read remote data (e.g. delta_scan or read_parquet on cloud storage) to make schemas expand quickly."
+        },
         "duckdb.format.keywordCase": {
           "type": "string",
           "enum": [

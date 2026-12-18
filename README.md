@@ -280,6 +280,10 @@ Default row limit for Select Top Rows and Select Distinct Values in the database
 
 Schema names to hide from the database explorer tree (default: `[]`). Schemas can also be hidden via right-click → "Hide Schema" in the explorer.
 
+#### `duckdb.explorer.countViewRows`
+
+Show row counts for views in the database explorer (default: `true`). Counting a view runs its full query, so set this to `false` when views read remote data (e.g. `delta_scan` or `read_parquet` on cloud storage) and schemas are slow to expand. Tables are always counted.
+
 ### Autocomplete
 
 #### `duckdb.autocomplete.enabled`

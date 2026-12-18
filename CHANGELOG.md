@@ -6,6 +6,9 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## Unreleased
 
+### Added
+- `duckdb.explorer.countViewRows` setting (default: `true`). Set it to `false` to skip row counts for views in the database explorer, so schemas with many views over remote data (e.g. `delta_scan` on cloud storage) expand without running a `COUNT(*)` on every view.
+
 ## [0.0.27] - 2026-05-31
 
 ### Changed
