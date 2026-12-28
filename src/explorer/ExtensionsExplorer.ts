@@ -121,7 +121,9 @@ export class ExtensionsExplorer
    * Format: ext-{loaded|installed}[-autoload]
    */
   private getContextValue(element: ExtensionNode): string {
-    if (element.type !== "extension") return element.type;
+    if (element.type !== "extension") {
+      return element.type;
+    }
 
     const state = element.isLoaded ? "loaded" : "installed";
     const autoload = element.isAutoLoad ? "-autoload" : "";
@@ -154,7 +156,9 @@ export class ExtensionsExplorer
    * Get description (shown to right of label)
    */
   private getDescription(element: ExtensionNode): string | undefined {
-    if (element.type !== "extension") return undefined;
+    if (element.type !== "extension") {
+      return undefined;
+    }
 
     const parts: string[] = [];
     parts.push(element.isLoaded ? "loaded" : "installed");
@@ -170,7 +174,9 @@ export class ExtensionsExplorer
   private getTooltip(
     element: ExtensionNode
   ): vscode.MarkdownString | undefined {
-    if (element.type !== "extension") return undefined;
+    if (element.type !== "extension") {
+      return undefined;
+    }
 
     const md = new vscode.MarkdownString();
     md.appendMarkdown(`**${element.name}**\n\n`);

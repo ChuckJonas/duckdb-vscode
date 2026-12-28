@@ -189,7 +189,9 @@ function detectQuoteContext(
     const prevChar = i > 0 ? beforeCursor[i - 1] : "";
 
     // Skip escaped quotes
-    if (prevChar === "\\") continue;
+    if (prevChar === "\\") {
+      continue;
+    }
 
     // Handle doubled quotes (SQL escape)
     if (char === "'" && !inDoubleQuote) {
@@ -198,14 +200,18 @@ function detectQuoteContext(
         continue;
       }
       inSingleQuote = !inSingleQuote;
-      if (inSingleQuote) quoteStart = i;
+      if (inSingleQuote) {
+        quoteStart = i;
+      }
     } else if (char === '"' && !inSingleQuote) {
       if (inDoubleQuote && beforeCursor[i + 1] === '"') {
         i++; // Skip escaped quote
         continue;
       }
       inDoubleQuote = !inDoubleQuote;
-      if (inDoubleQuote) quoteStart = i;
+      if (inDoubleQuote) {
+        quoteStart = i;
+      }
     }
   }
 
@@ -276,7 +282,9 @@ function findTopLevelStatement(
       }
     }
 
-    if (inLineComment || inBlockComment) continue;
+    if (inLineComment || inBlockComment) {
+      continue;
+    }
 
     // Handle quote state
     if (char === "'" && !inDoubleQuote) {
@@ -361,7 +369,9 @@ function findCurrentStatement(
       }
     }
 
-    if (inLineComment || inBlockComment) continue;
+    if (inLineComment || inBlockComment) {
+      continue;
+    }
 
     // Handle quote state
     if (char === "'" && !inDoubleQuote) {
@@ -433,9 +443,15 @@ function findInnermostQuery(
     const char = statement[i];
 
     // Handle quotes
-    if (char === "'" && !inDoubleQuote) inSingleQuote = !inSingleQuote;
-    if (char === '"' && !inSingleQuote) inDoubleQuote = !inDoubleQuote;
-    if (inSingleQuote || inDoubleQuote) continue;
+    if (char === "'" && !inDoubleQuote) {
+      inSingleQuote = !inSingleQuote;
+    }
+    if (char === '"' && !inSingleQuote) {
+      inDoubleQuote = !inDoubleQuote;
+    }
+    if (inSingleQuote || inDoubleQuote) {
+      continue;
+    }
 
     // Track parentheses
     if (char === "(") {
@@ -484,13 +500,23 @@ function findSelectEnd(statement: string, selectStart: number): number {
   for (let i = selectStart; i < statement.length; i++) {
     const char = statement[i];
 
-    if (char === "'" && !inDoubleQuote) inSingleQuote = !inSingleQuote;
-    if (char === '"' && !inSingleQuote) inDoubleQuote = !inDoubleQuote;
-    if (inSingleQuote || inDoubleQuote) continue;
+    if (char === "'" && !inDoubleQuote) {
+      inSingleQuote = !inSingleQuote;
+    }
+    if (char === '"' && !inSingleQuote) {
+      inDoubleQuote = !inDoubleQuote;
+    }
+    if (inSingleQuote || inDoubleQuote) {
+      continue;
+    }
 
-    if (char === "(") depth++;
+    if (char === "(") {
+      depth++;
+    }
     if (char === ")") {
-      if (depth === 0) return i; // End of subquery
+      if (depth === 0) {
+        return i; // End of subquery
+      }
       depth--;
     }
 
@@ -686,11 +712,15 @@ function hasClauseAfter(text: string, clause: string): boolean {
   };
 
   const pattern = clausePatterns[clause];
-  if (!pattern) return false;
+  if (!pattern) {
+    return false;
+  }
 
   // Find position of the clause
   const clausePos = text.toUpperCase().lastIndexOf(clause.toUpperCase());
-  if (clausePos === -1) return false;
+  if (clausePos === -1) {
+    return false;
+  }
 
   // Check if any following clause exists after it
   const afterClause = text.slice(clausePos + clause.length);
@@ -709,11 +739,15 @@ function extractCTEs(statement: string): CTEReference[] {
 
   // Match WITH clause (handles RECURSIVE)
   const withMatch = statement.match(/^\s*WITH\s+(?:RECURSIVE\s+)?/i);
-  if (!withMatch) return ctes;
+  if (!withMatch) {
+    return ctes;
+  }
 
   // Find the main SELECT (where WITH clause ends)
   const mainSelectPos = findMainSelectAfterWith(statement);
-  if (mainSelectPos === -1) return ctes;
+  if (mainSelectPos === -1) {
+    return ctes;
+  }
 
   const withClause = statement.slice(withMatch[0].length, mainSelectPos);
 
@@ -738,19 +772,31 @@ function findMainSelectAfterWith(statement: string): number {
 
   // Skip "WITH" keyword
   const withMatch = statement.match(/^\s*WITH\s+(?:RECURSIVE\s+)?/i);
-  if (!withMatch) return -1;
+  if (!withMatch) {
+    return -1;
+  }
 
   let i = withMatch[0].length;
 
   for (; i < statement.length; i++) {
     const char = statement[i];
 
-    if (char === "'" && !inDoubleQuote) inSingleQuote = !inSingleQuote;
-    if (char === '"' && !inSingleQuote) inDoubleQuote = !inDoubleQuote;
-    if (inSingleQuote || inDoubleQuote) continue;
+    if (char === "'" && !inDoubleQuote) {
+      inSingleQuote = !inSingleQuote;
+    }
+    if (char === '"' && !inSingleQuote) {
+      inDoubleQuote = !inDoubleQuote;
+    }
+    if (inSingleQuote || inDoubleQuote) {
+      continue;
+    }
 
-    if (char === "(") depth++;
-    if (char === ")") depth--;
+    if (char === "(") {
+      depth++;
+    }
+    if (char === ")") {
+      depth--;
+    }
 
     // Look for SELECT at depth 0 (main query)
     if (depth === 0) {
@@ -814,7 +860,9 @@ function extractTables(
   while ((match = qualifiedPattern.exec(maskedStatement)) !== null) {
     // Only use this pattern when at least one part is quoted
     // match[1] = first part quote char, match[4] = second part quote char
-    if (!match[1] && !match[4]) continue;
+    if (!match[1] && !match[4]) {
+      continue;
+    }
     const schemaName = match[2] || match[3];
     const tableName = match[5] || match[6];
     const alias = match[7];
@@ -828,7 +876,9 @@ function extractTables(
     const name = match[2];
     const alias = match[3];
     // Skip if we already matched this as part of a qualified quoted name
-    if (tables.some((t) => t.name.includes(name))) continue;
+    if (tables.some((t) => t.name.includes(name))) {
+      continue;
+    }
     const type =
       name.includes("/") || name.includes("s3://") || name.match(/\.\w{2,4}$/)
         ? "file"
@@ -843,7 +893,9 @@ function extractTables(
     const alias = match[2];
     // Skip if this looks like it might be part of a subquery alias
     if (tables.some((t) => t.alias === alias && t.type === "subquery"))
+    {
       continue;
+    }
     tables.push({ name: funcCall, alias, type: "function" });
   }
 
@@ -853,9 +905,13 @@ function extractTables(
     const name = match[1];
     const alias = match[2];
     // Skip if this is a function call (starts with read_, etc.)
-    if (/^read_|^parquet_|^csv_|^json_/i.test(name)) continue;
+    if (/^read_|^parquet_|^csv_|^json_/i.test(name)) {
+      continue;
+    }
     // Skip if we already have this table or it's a subquery alias
-    if (tables.some((t) => t.name === name || t.alias === name)) continue;
+    if (tables.some((t) => t.name === name || t.alias === name)) {
+      continue;
+    }
     // Skip if this name (possibly with trailing dot) is a prefix of an already-matched
     // qualified name (e.g., 'my_database.' when we already have 'my_database.categories')
     const cleanName = name.replace(/\.$/, "");
@@ -863,11 +919,14 @@ function extractTables(
       tables.some(
         (t) => t.name.startsWith(cleanName + ".") || t.name === cleanName
       )
-    )
+    ) {
       continue;
+    }
 
     const tableRef: TableReference = { name, type: "table" };
-    if (alias) tableRef.alias = alias;
+    if (alias) {
+      tableRef.alias = alias;
+    }
 
     // Check if this is a CTE reference
     if (cteNames.has(name.toLowerCase())) {
@@ -929,13 +988,17 @@ function extractSubqueries(statement: string): SubqueryResult {
 
     // Find the matching closing parenthesis
     const subqueryEnd = findMatchingParen(statement, startPos);
-    if (subqueryEnd === -1) continue;
+    if (subqueryEnd === -1) {
+      continue;
+    }
 
     // Extract the subquery (without outer parens)
     const subqueryText = statement.slice(startPos + 1, subqueryEnd).trim();
 
     // Only treat as subquery if it starts with SELECT
-    if (!/^\s*SELECT\b/i.test(subqueryText)) continue;
+    if (!/^\s*SELECT\b/i.test(subqueryText)) {
+      continue;
+    }
 
     // Record the position of the subquery content (for masking)
     positions.push({ start: startPos + 1, end: subqueryEnd - 1 });
@@ -974,12 +1037,18 @@ function findMatchingParen(text: string, openPos: number): number {
       inDoubleQuote = !inDoubleQuote;
     }
 
-    if (inSingleQuote || inDoubleQuote) continue;
+    if (inSingleQuote || inDoubleQuote) {
+      continue;
+    }
 
-    if (char === "(") depth++;
+    if (char === "(") {
+      depth++;
+    }
     if (char === ")") {
       depth--;
-      if (depth === 0) return i;
+      if (depth === 0) {
+        return i;
+      }
     }
   }
 

@@ -58,7 +58,9 @@ export function getTypeIcon(
 ): React.ComponentType<{ size?: number }> {
   const trimmed = type.trim();
   for (const { pattern, icon } of TYPE_ICON_PATTERNS) {
-    if (pattern.test(trimmed)) return icon;
+    if (pattern.test(trimmed)) {
+      return icon;
+    }
   }
   return HelpCircle;
 }

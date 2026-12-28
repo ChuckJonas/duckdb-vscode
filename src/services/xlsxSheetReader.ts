@@ -17,7 +17,9 @@ export function getXlsxSheetNames(filePath: string): string[] {
   try {
     const buf = fs.readFileSync(filePath);
     const xml = readZipEntry(buf, "xl/workbook.xml");
-    if (!xml) return ["Sheet1"];
+    if (!xml) {
+      return ["Sheet1"];
+    }
 
     const sheetsBlock = xml.match(/<sheets>([\s\S]*?)<\/sheets>/)?.[1] ?? "";
     const names: string[] = [];
@@ -54,7 +56,9 @@ function readZipEntry(buf: Buffer, targetPath: string): string | null {
       break;
     }
   }
-  if (eocdOffset === -1) return null;
+  if (eocdOffset === -1) {
+    return null;
+  }
 
   const cdEntries = buf.readUInt16LE(eocdOffset + 10);
   const cdSize = buf.readUInt32LE(eocdOffset + 12);
@@ -63,8 +67,12 @@ function readZipEntry(buf: Buffer, targetPath: string): string | null {
   // Walk central directory entries looking for targetPath
   let pos = cdOffset;
   for (let i = 0; i < cdEntries; i++) {
-    if (pos + 46 > buf.length) return null;
-    if (buf.readUInt32LE(pos) !== 0x02014b50) return null;
+    if (pos + 46 > buf.length) {
+      return null;
+    }
+    if (buf.readUInt32LE(pos) !== 0x02014b50) {
+      return null;
+    }
 
     const compressionMethod = buf.readUInt16LE(pos + 10);
     const compressedSize = buf.readUInt32LE(pos + 20);
@@ -79,7 +87,9 @@ function readZipEntry(buf: Buffer, targetPath: string): string | null {
     if (name === targetPath) {
       // Read the local file header to find the actual data offset
       const lh = localHeaderOffset;
-      if (lh + 30 > buf.length) return null;
+      if (lh + 30 > buf.length) {
+        return null;
+      }
       const lhNameLen = buf.readUInt16LE(lh + 26);
       const lhExtraLen = buf.readUInt16LE(lh + 28);
       const dataOffset = lh + 30 + lhNameLen + lhExtraLen;

@@ -167,8 +167,12 @@ export class HistoryExplorer implements vscode.TreeDataProvider<HistoryNode> {
    * Format number with K/M suffix
    */
   private formatNumber(n: number): string {
-    if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-    if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
+    if (n >= 1_000_000) {
+      return `${(n / 1_000_000).toFixed(1)}M`;
+    }
+    if (n >= 1_000) {
+      return `${(n / 1_000).toFixed(1)}K`;
+    }
     return String(n);
   }
 

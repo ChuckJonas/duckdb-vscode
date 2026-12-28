@@ -531,7 +531,9 @@ export class DuckDBService {
     pageSize: number,
     startTime: number
   ): Promise<{ meta: StatementCacheMeta; page: PageData }> {
-    if (!this.connection) throw new Error("No connection");
+    if (!this.connection) {
+      throw new Error("No connection");
+    }
 
     const cacheId = this.generateCacheId();
 
@@ -590,7 +592,9 @@ export class DuckDBService {
     pageSize: number,
     startTime: number
   ): Promise<{ meta: StatementCacheMeta; page: PageData }> {
-    if (!this.connection) throw new Error("No connection");
+    if (!this.connection) {
+      throw new Error("No connection");
+    }
 
     const reader = await this.connection.runAndReadAll(sql);
     const columns = reader.columnNames();
@@ -634,7 +638,9 @@ export class DuckDBService {
     pageSize: number,
     startTime: number
   ): Promise<{ meta: StatementCacheMeta; page: PageData }> {
-    if (!this.connection) throw new Error("No connection");
+    if (!this.connection) {
+      throw new Error("No connection");
+    }
 
     await this.connection.run(sql);
 
@@ -751,8 +757,12 @@ export class DuckDBService {
     newValue: string | null
   ): Promise<unknown> {
     await this.initialize();
-    if (!this.connection) throw new Error("DuckDB connection not available");
-    if (!cacheId) throw new Error("Cannot edit utility-statement results");
+    if (!this.connection) {
+      throw new Error("DuckDB connection not available");
+    }
+    if (!cacheId) {
+      throw new Error("Cannot edit utility-statement results");
+    }
     if (!Number.isFinite(Number(rowid))) {
       throw new Error(`Invalid rowid: ${rowid}`);
     }
@@ -794,8 +804,12 @@ export class DuckDBService {
     format: "parquet" | "csv" | "tsv" | "json" | "jsonl" | "ndjson"
   ): Promise<void> {
     await this.initialize();
-    if (!this.connection) throw new Error("DuckDB connection not available");
-    if (!cacheId) throw new Error("No cache to write back");
+    if (!this.connection) {
+      throw new Error("DuckDB connection not available");
+    }
+    if (!cacheId) {
+      throw new Error("No cache to write back");
+    }
 
     let copyOpts: string;
     switch (format) {
@@ -1136,7 +1150,9 @@ export class DuckDBService {
     escapedCol: string,
     whereClause?: string
   ): Promise<void> {
-    if (!this.connection) return;
+    if (!this.connection) {
+      return;
+    }
 
     const baseFilter = `${escapedCol} IS NOT NULL`;
     const fullFilter = whereClause
@@ -1160,20 +1176,25 @@ export class DuckDBService {
         unknown
       >;
 
-      if (numRow.mean_val != null) {
+      if (numRow.mean_val !== null && numRow.mean_val !== undefined) {
         stats.mean = Number(numRow.mean_val);
       }
-      if (numRow.stddev_val != null) {
+      if (numRow.stddev_val !== null && numRow.stddev_val !== undefined) {
         stats.stddev = Number(numRow.stddev_val);
       }
       if (numRow.quantiles && Array.isArray(numRow.quantiles)) {
         const q = numRow.quantiles as number[];
         stats.quantiles = {
-          q05: q[0] != null ? Number(q[0]) : undefined,
-          q25: q[1] != null ? Number(q[1]) : undefined,
-          q50: q[2] != null ? Number(q[2]) : undefined,
-          q75: q[3] != null ? Number(q[3]) : undefined,
-          q95: q[4] != null ? Number(q[4]) : undefined,
+          q05:
+            q[0] !== null && q[0] !== undefined ? Number(q[0]) : undefined,
+          q25:
+            q[1] !== null && q[1] !== undefined ? Number(q[1]) : undefined,
+          q50:
+            q[2] !== null && q[2] !== undefined ? Number(q[2]) : undefined,
+          q75:
+            q[3] !== null && q[3] !== undefined ? Number(q[3]) : undefined,
+          q95:
+            q[4] !== null && q[4] !== undefined ? Number(q[4]) : undefined,
         };
       }
     } catch (e) {
@@ -1254,7 +1275,9 @@ export class DuckDBService {
     escapedCol: string,
     whereClause?: string
   ): Promise<void> {
-    if (!this.connection) return;
+    if (!this.connection) {
+      return;
+    }
 
     const baseFilter = `${escapedCol} IS NOT NULL`;
     const fullFilter = whereClause
@@ -1312,7 +1335,9 @@ export class DuckDBService {
     escapedCol: string,
     whereClause?: string
   ): Promise<void> {
-    if (!this.connection) return;
+    if (!this.connection) {
+      return;
+    }
 
     const baseFilter = `${escapedCol} IS NOT NULL`;
     const fullFilter = whereClause
@@ -1335,7 +1360,9 @@ export class DuckDBService {
         unknown
       >;
 
-      if (!rangeRow.min_date || !rangeRow.max_date) return;
+      if (!rangeRow.min_date || !rangeRow.max_date) {
+        return;
+      }
 
       const minDate = new Date(String(rangeRow.min_date));
       const maxDate = new Date(String(rangeRow.max_date));
@@ -2112,7 +2139,9 @@ export function collectCacheIds(result: MultiQueryResultWithPages): string[] {
  */
 function formatHistogramBucket(binStart: number, binEnd: number): string {
   const formatNum = (n: number) => {
-    if (Number.isInteger(n) && Math.abs(n) < 10000) return n.toString();
+    if (Number.isInteger(n) && Math.abs(n) < 10000) {
+      return n.toString();
+    }
     return n.toFixed(1);
   };
   return `${formatNum(binStart)}-${formatNum(binEnd)}`;

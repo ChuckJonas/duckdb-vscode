@@ -296,7 +296,9 @@ export function parseSqlStatements(sql: string): ParsedStatement[] {
     if (char === "'") {
       i++;
       while (i < sql.length) {
-        if (sql[i] === "\n") currentLine++;
+        if (sql[i] === "\n") {
+          currentLine++;
+        }
         if (sql[i] === "'" && sql[i + 1] === "'") {
           i += 2; // Escaped quote
           continue;
@@ -314,7 +316,9 @@ export function parseSqlStatements(sql: string): ParsedStatement[] {
     if (char === '"') {
       i++;
       while (i < sql.length) {
-        if (sql[i] === "\n") currentLine++;
+        if (sql[i] === "\n") {
+          currentLine++;
+        }
         if (sql[i] === '"' && sql[i + 1] === '"') {
           i += 2; // Escaped quote
           continue;
@@ -338,7 +342,9 @@ export function parseSqlStatements(sql: string): ParsedStatement[] {
         if (endIdx !== -1) {
           // Count newlines in the string
           for (let j = i; j < endIdx; j++) {
-            if (sql[j] === "\n") currentLine++;
+            if (sql[j] === "\n") {
+              currentLine++;
+            }
           }
           i = endIdx + tag.length;
           continue;

@@ -366,7 +366,9 @@ export class DatabaseExplorer implements vscode.TreeDataProvider<ExplorerNode> {
         tableName
       );
       const stats = summarizeData[columnName];
-      if (!stats) return [];
+      if (!stats) {
+        return [];
+      }
 
       const statNodes: ExplorerNode[] = [];
       const addStat = (label: string, value: unknown) => {
@@ -405,8 +407,12 @@ export class DatabaseExplorer implements vscode.TreeDataProvider<ExplorerNode> {
     if (element.type === "database") {
       // Show :memory: for the in-memory database
       let label = element.name === "memory" ? ":memory:" : element.name;
-      if (element.isCurrent) label += " ★";
-      if (element.isReadOnly) label += " 🔒";
+      if (element.isCurrent) {
+        label += " ★";
+      }
+      if (element.isReadOnly) {
+        label += " 🔒";
+      }
       return label;
     }
     if (element.type === "database-detached") {
@@ -553,17 +559,25 @@ export class DatabaseExplorer implements vscode.TreeDataProvider<ExplorerNode> {
         if (element.name === "memory") {
           parts.push("(in-memory)");
         }
-        if (element.isCurrent) parts.push("(current)");
-        if (element.isReadOnly) parts.push("(read-only)");
+        if (element.isCurrent) {
+          parts.push("(current)");
+        }
+        if (element.isReadOnly) {
+          parts.push("(read-only)");
+        }
         if (element.engineType && element.engineType !== "duckdb") {
           parts.push(`\nEngine: ${element.engineType}`);
         }
-        if (element.dbPath) parts.push(`\nPath: ${element.dbPath}`);
+        if (element.dbPath) {
+          parts.push(`\nPath: ${element.dbPath}`);
+        }
         return parts.join(" ");
       }
       case "database-detached": {
         const parts = [`Database: ${element.name}`, "(detached)"];
-        if (element.dbPath) parts.push(`\nPath: ${element.dbPath}`);
+        if (element.dbPath) {
+          parts.push(`\nPath: ${element.dbPath}`);
+        }
         return parts.join(" ");
       }
       case "schema":

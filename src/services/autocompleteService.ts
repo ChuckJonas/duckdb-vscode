@@ -767,7 +767,9 @@ async function getFilePathCompletions(
 ): Promise<AutocompleteSuggestion[]> {
   const suggestions: AutocompleteSuggestion[] = [];
 
-  if (!context.quoteContext) return suggestions;
+  if (!context.quoteContext) {
+    return suggestions;
+  }
 
   const pathPrefix = context.quoteContext.pathPrefix;
 
@@ -1515,8 +1517,12 @@ function filterAndDedupe(
   filtered.sort((a, b) => {
     const aExact = a.suggestion.toLowerCase().startsWith(lowerPrefix);
     const bExact = b.suggestion.toLowerCase().startsWith(lowerPrefix);
-    if (aExact && !bExact) return -1;
-    if (!aExact && bExact) return 1;
+    if (aExact && !bExact) {
+      return -1;
+    }
+    if (!aExact && bExact) {
+      return 1;
+    }
     return a.suggestion.localeCompare(b.suggestion);
   });
 

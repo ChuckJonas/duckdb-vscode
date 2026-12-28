@@ -111,7 +111,9 @@ export class HistoryService {
    * Load history entries from persistent storage
    */
   private async loadFromDb(): Promise<void> {
-    if (!this.persistDb) return;
+    if (!this.persistDb) {
+      return;
+    }
 
     const result = await this.persistDb.query(`
       SELECT * FROM query_history

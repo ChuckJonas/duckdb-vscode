@@ -35,8 +35,12 @@ export function formatAxisNumber(num: number): string {
  * Convert any value to a string representation for clipboard/text export.
  */
 export function formatValue(value: unknown): string {
-  if (value === null || value === undefined) return "NULL";
-  if (typeof value === "object") return JSON.stringify(value);
+  if (value === null || value === undefined) {
+    return "NULL";
+  }
+  if (typeof value === "object") {
+    return JSON.stringify(value);
+  }
   return String(value);
 }
 
