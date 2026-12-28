@@ -515,7 +515,9 @@ export async function getCombinedDatabases(
 
   // Add all attached databases
   for (const db of attachedDbs) {
-    if (db.isInternal) continue;
+    if (db.isInternal) {
+      continue;
+    }
 
     const config = configuredDbs.find((c) => c.alias === db.name);
     seenAliases.add(db.name);
@@ -534,7 +536,9 @@ export async function getCombinedDatabases(
 
   // Add configured but not attached databases
   for (const config of configuredDbs) {
-    if (seenAliases.has(config.alias)) continue;
+    if (seenAliases.has(config.alias)) {
+      continue;
+    }
 
     result.push({
       alias: config.alias,

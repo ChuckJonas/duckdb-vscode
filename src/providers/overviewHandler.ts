@@ -164,7 +164,9 @@ export function setupOverviewWebview(
   // ------------------------------------------------------------------
   async function sendMetadata(opts: { silent?: boolean } = {}): Promise<void> {
     try {
-      if (!opts.silent) sendLoadingStatus("Fetching schema…");
+      if (!opts.silent) {
+        sendLoadingStatus("Fetching schema…");
+      }
       const metadata = await source.getMetadata();
       panel.webview.postMessage({
         type: "fileMetadata",
@@ -334,7 +336,9 @@ export function setupOverviewWebview(
           if (!target) {
             throw new Error("This file format does not support write-back.");
           }
-          if (cacheIds.length === 0) throw new Error("No cache to edit");
+          if (cacheIds.length === 0) {
+            throw new Error("No cache to edit");
+          }
           const cacheId = cacheIds[0];
           const stored = await db.updateCacheCell(
             cacheId,
@@ -694,7 +698,9 @@ export function setupMultiTableOverviewWebview(
   }
 
   async function sendTableMetadata(): Promise<void> {
-    if (!activeSource) return;
+    if (!activeSource) {
+      return;
+    }
     try {
       sendLoadingStatus("Fetching schema…");
       const metadata = await activeSource.getMetadata();
@@ -750,7 +756,9 @@ export function setupMultiTableOverviewWebview(
       // ---- Single-table handlers (only active when a table is selected) ----
 
       case "queryFile": {
-        if (!activeSource) break;
+        if (!activeSource) {
+          break;
+        }
         try {
           sendLoadingStatus("Running query…");
           resetCaches();
@@ -782,7 +790,9 @@ export function setupMultiTableOverviewWebview(
           typeof message.sql === "string" && message.sql.trim().length > 0
             ? message.sql
             : activeSource?.buildSelectSql(message.columns);
-        if (!sql) break;
+        if (!sql) {
+          break;
+        }
         const doc = await vscode.workspace.openTextDocument({
           content: sql,
           language: "sql",
@@ -795,7 +805,9 @@ export function setupMultiTableOverviewWebview(
       }
 
       case "requestFileSummaries":
-        if (!activeSource) break;
+        if (!activeSource) {
+          break;
+        }
         try {
           const summaries = await activeSource.getSummaries();
           panel.webview.postMessage({
@@ -812,7 +824,9 @@ export function setupMultiTableOverviewWebview(
         break;
 
       case "requestFileColumnStats":
-        if (!activeSource) break;
+        if (!activeSource) {
+          break;
+        }
         try {
           const stats = await activeSource.getColumnStats(message.column);
           panel.webview.postMessage({

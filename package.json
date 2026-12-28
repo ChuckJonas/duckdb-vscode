@@ -2,7 +2,7 @@
   "name": "duckdb",
   "displayName": "DuckDB",
   "description": "A DuckDB client for VS Code — query CSV, Parquet, JSON, and Excel files directly",
-  "version": "0.0.27",
+  "version": "0.0.28",
   "publisher": "chuckjonas",
   "icon": "resources/icon.png",
   "repository": {
@@ -942,22 +942,26 @@
     "@types/react": "^19.2.9",
     "@types/react-dom": "^19.2.3",
     "@types/vscode": "^1.85.0",
-    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-cli": "^0.0.16",
     "@vscode/test-electron": "^2.5.2",
-    "@vscode/vsce": "^3.7.1",
+    "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.27.2",
     "esbuild-plugin-copy": "^2.1.1",
     "eslint": "^9.39.2",
     "tsx": "^4.19.0",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.52.0"
+    "typescript-eslint": "^8.78.0"
   },
   "dependencies": {
-    "@duckdb/node-api": "^1.5.3-r.2",
+    "@duckdb/node-api": "2.0.1-r.2",
     "fzf": "^0.5.2",
     "lucide-react": "^0.563.0",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "sql-formatter": "^15.7.0"
+  },
+  "overrides": {
+    "glob": "^14.0.6",
+    "minimatch": "11.0.10"
   }
 }

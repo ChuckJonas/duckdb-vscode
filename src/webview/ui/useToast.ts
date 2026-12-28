@@ -12,7 +12,9 @@ export function useToast(duration = 2000) {
   const show = useCallback(
     (msg: string) => {
       // Clear any existing timer so rapid calls reset the clock
-      if (timerRef.current) clearTimeout(timerRef.current);
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
       setMessage(msg);
       timerRef.current = setTimeout(() => setMessage(null), duration);
     },

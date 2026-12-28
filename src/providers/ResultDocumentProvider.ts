@@ -65,7 +65,9 @@ export class ResultDocumentProvider
   // ── TextDocumentContentProvider ──────────────────────────────────────
 
   provideTextDocumentContent(_uri: vscode.Uri): string {
-    if (!this._content) return "No result data available.";
+    if (!this._content) {
+      return "No result data available.";
+    }
 
     // Error string
     if (typeof this._content === "string") {
@@ -180,9 +182,15 @@ function formatResultAsText(cached: CachedResult, maxRows: number): string {
 // ============================================================================
 
 function formatCellValue(value: unknown): string {
-  if (value === null || value === undefined) return "NULL";
-  if (typeof value === "string") return value;
-  if (typeof value === "bigint") return value.toString();
+  if (value === null || value === undefined) {
+    return "NULL";
+  }
+  if (typeof value === "string") {
+    return value;
+  }
+  if (typeof value === "bigint") {
+    return value.toString();
+  }
   if (typeof value === "object") {
     try {
       return JSON.stringify(value);
