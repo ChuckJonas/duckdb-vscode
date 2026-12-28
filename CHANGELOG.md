@@ -6,6 +6,11 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## Unreleased
 
+## [0.0.28] - 2026-12-28
+
+### Changed
+- Bumped `@duckdb/node-api` from `1.5.3-r.2` to `2.0.1-r.2` (DuckDB engine v2.0.1).
+
 ## [0.0.27] - 2026-05-31
 
 ### Changed
